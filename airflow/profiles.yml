@@ -1,0 +1,14 @@
+ecommerce_dbt:
+  target: postgres
+
+  outputs:
+    postgres:
+      type: postgres
+      host: host.docker.internal
+      user: postgres
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      port: 5432
+      dbname: ecommerce_db
+      schema: dbt_dev
+      threads: 4
+      sslmode: prefer

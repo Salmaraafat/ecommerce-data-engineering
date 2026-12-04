@@ -1,0 +1,29 @@
+
+version: 2
+
+models:
+  - name: stg_products
+    description: "Cleaned staging products data"
+    columns:
+      - name: asin
+        data_tests:
+          - not_null
+
+  - name: int_products
+    description: "Intermediate products with calculated metrics"
+    columns:
+      - name: asin
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_products
+    description: "Final products table for analytics"
+    columns:
+      - name: asin
+        data_tests:
+          - not_null
+          - unique
+      - name: product_price
+        data_tests:
+          - not_null

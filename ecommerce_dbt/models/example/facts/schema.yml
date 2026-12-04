@@ -1,0 +1,27 @@
+
+version: 2
+
+models:
+  - name: fact_product_metrics
+    description: "Product-level ecommerce metrics"
+    columns:
+      - name: product_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+
+      - name: category_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_categories')
+                field: category_key
+
+      - name: product_price
+        data_tests:
+          - not_null
